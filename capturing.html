@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>VINN LABS — Photography</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --bg: #050505;
+  --bg-card: #0A0A0A;
+  --border: rgba(255, 255, 255, 0.06);
+  --text: #F5F5F5;
+  --text-dim: #6B6B6B;
+}
+
+* {margin: 0; padding: 0; box-sizing: border-box;}
+body {font-family: 'Manrope', sans-serif; background: var(--bg); color: var(--text);}
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(5, 5, 5, 0.9);
+  backdrop-filter: blur(24px);
+  border-bottom: 0.5px solid white;
+}
+nav .container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 12px 32px;
+  display: flex;
+  align-items: center;
+}
+.menu-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 20px;
+  padding: 10px 12px;
+  border-radius: 9px;
+}
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.1em;
+  margin: 0 auto;
+  white-space: nowrap;
+}
+.search-wrapper {position: relative; width: 240px;}
+.search-box {
+  width: 100%;
+  background: black;
+  border: 0.2px solid #888;
+  border-radius: 20px;
+  padding: 8px 16px 8px 40px;
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -280px;
+  width: 280px;
+  height: 100vh;
+  background: var(--bg);
+  border-right: 1px solid var(--border);
+  z-index: 2000;
+  transition: left 0.4s ease;
+  padding: 32px;
+  overflow-y: auto;
+}
+.sidebar.open {left: 0;}
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-title {
+  font-size: 20px;
+  margin-left: 15px;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.sidebar-close {
+  cursor: pointer;
+  color: var(--text);
+  font-size: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.menu-section {display: flex; flex-direction: column; gap: 5px;}
+.menu-link {
+  display: flex;
+  align-items: center;
+  font-family: georgia,sans-serif;
+  gap: 19px;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 16px;
+  width: 180px;
+  padding: 14px;
+  border-radius: 25px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: all 0.4s ease-in-out;
+}
+.menu-link:hover{
+  background: white;
+  margin-left: 10px;
+  color: black;
+  border: 1px solid white;
+}
+.menu-link.active {
+  background: var(--bg-card);
+  color: var(--text);
+  border-color: var(--text);
+}
+.menu-link i {width: 22px; font-size: 17px;}
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 1500;
+}
+.overlay.show {display: block;}
+
+main {padding-top: 56px;}
+
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  position: relative;
+  padding: 50px 32px;
+  background: linear-gradient(180deg, rgba(5,5,5,0.3) 0%, rgba(5,5,5,0.9) 80%), 
+              url('https://images.unsplash.com/photo-1607462109225-6b64ae2dd3cb?q=80&w=2070&auto=format&fit=crop') center/cover;
+}
+.hero-content {
+  max-width: 1600px; 
+  margin: 0 auto; 
+  width: 100%; 
+  position: relative; 
+  z-index: 2;
+  padding-bottom: 100px;
+}
+.hero-content span {
+  color: #FF5C3F;
+  display:inline-block;
+  animation: bwLampGlitch 5s ease-in-out infinite;
+}
+@keyframes bwLampGlitch {
+ 0%, 89% { text-shadow: none; transform: translate(0, 0); filter: none; }
+ 90% { text-shadow: 0 0 10px #FFFFFF, 0 0 20px #FFFFFF, 3px 0 #000; transform: translate(2px, 0); filter: brightness(2); }
+ 91% { text-shadow: none; transform: translate(0, 0); filter: none; }
+ 94% { text-shadow: 0 0 15px #FFFFFF, 0 0 30px #FFFFFF, -3px 0 #000; transform: translate(-2px, 0); filter: brightness(2.5); }
+  95% { text-shadow: none; transform: translate(0, 0); filter: none; }
+ 96%, 100% { text-shadow: none; transform: translate(0, 0); filter: none; }
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(63px, 9vw, 250px);
+  font-weight: 900;
+  line-height: 0.90;
+  letter-spacing: -0.02em;
+}
+.hero-sub {
+  color: var(--text-dim);
+  font-size: 16px;
+  line-height: 1.9;
+  font-weight: 400;
+  max-width: 480px;
+}
+
+footer {padding: 40px 32px; border-top: 1px solid var(--border); text-align: center; margin-top: 0;}
+.footer-text {
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.explore {
+  background: transparent;
+  border: 0.2px solid white;
+  backdrop-filter: blur(2px);
+  width: 160px;
+  padding: 5px;
+  text-align: center;
+  margin-top: 32px;
+  border-radius: 35px;
+  transition: all 0.2s ease-in-out;
+}
+.explore:hover {background: white;}
+.explore:hover a {color: black;}
+.explore a {
+  text-decoration: none;
+  padding: 0px 20px;
+  font-weight: 600;
+  font-family: 'courier',sans-serif;
+  font-size: 20px;
+  color: white;
+}
+
+/* VEKTOR AI - TETEP UTUH */
+.container-vektor {
+  display: flex;
+  border-top: 0.3px solid rgba(255,255,255,0.1);
+  justify-content: center;
+  align-items: center;
+  background: none;
+  width: 100%;
+  padding: 40px 0;
+}
+.vektor-AI {
+  display: block;
+  color: #FFF9EC;
+  font-size: 20px;
+  width: 90%;
+  background: black;
+  padding: 20px 0;
+}
+.vektor-AI h1 {font-family: 'cormorant garamond';}
+.text-vektor {
+  color: var(--text-dim);
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.image-vektor {
+  margin-top: 10px;
+  display: flex;
+  width: 100%;
+  height: 300px;
+  max-width: 100%;
+  gap: 5px;
+  overflow: hidden;
+}
+.image-vektor img {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  display: inline-block;
+  object-fit: cover;
+  border-radius: 6px;
+  transition: all 0.6s ease-in-out;
+}
+.image-vektor img:hover {
+  flex: 0 0 205px;
+  border: 0.2px solid #FF5900;
+}
+
+/* MARQUEE */
+.mark {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: #000;
+  overflow: hidden;
+  z-index: 3;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+}
+.m-otomatic {
+  display: flex;
+  gap: 120px;
+  animation: scroll-left 35s linear infinite;
+}
+.m-otomatic span {
+  display: flex;
+  align-items: center;
+  gap: 5px; /* jarak logo ke teks */
+  color: white;
+  font-size: 30px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.m-otomatic img {
+  filter: brightness(0) invert(1);
+}
+@keyframes scroll-left {
+ 0% { transform: translateX(0); }
+ 100% { transform: translateX(-50%); }
+}
+
+@media(max-width: 768px) {
+  nav .container {padding: 10px 20px;}
+  .logo {font-size: 20px;}
+  .search-wrapper {width: 150px;}
+  .hero {padding: 60px 20px;}
+  .container-vektor {padding: 30px 0;}
+  .mark {height: 80px;}
+  .m-otomatic {gap: 70px;}
+  .m-otomatic span {font-size: 20px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <button class="menu-btn" id="menuBtn"><i class="fa fa-bars"></i></button>
+    <div class="logo">VINN LABS</div>
+    <div class="search-wrapper">
+      <i class="fa fa-search search-icon"></i>
+      <input type="text" class="search-box" placeholder="Search...">
+    </div>
+  </div>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-title">MENU LABS</div>
+    <button class="sidebar-close" id="closeBtn"><i class="fa fa-times"></i></button>
+  </div>
+  <div class="menu-section">
+    <a href="#home" class="menu-link active"><i class="fa fa-home"></i> Home ></a>
+    <a href="#gallery" class="menu-link"><i class="fa fa-images"></i> Gallery </a>
+    <a href="#about" class="menu-link"><i class="fa fa-user"></i> About </a>
+    <a href="#portfolio" class="menu-link"><i class="fa fa-briefcase"></i> Portfolio </a>
+    <a href="#services" class="menu-link"><i class="fa fa-camera"></i> Services </a>
+    <a href="#catatan" class="menu-link"><i class="fa fa-envelope"></i> Contact </a>
+  </div>
+</div>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1><span>Capturing</span><br>Showcase<br>Creative</h1>
+      <p class="hero-sub">My first Portofolio Projects and showcase, tools AI, timeless moments ,Based in Indonesian</p>
+      <div class="explore">
+        <a href="#vektor">Explore</a>
+      </div> 
+    </div>
+   
+    <div class="mark">
+      <div class="m-otomatic">
+        <span>
+          <img src="goodwall-logo.png" alt="Goodwall Logo" style="height:26px;">
+          GoodWall
+        </span>
+        <span>
+          <img src="Butco-logo.png" alt="Butco logo" style="height:55px; max-width:240px;">
+        </span>
+        <span>
+          <img src="gamepad.png" alt="gamepad" style="height:26px;">
+          GamePad
+        </span>
+        <span>
+          <img src="openai.png" alt="openai" style="height:50px; max-width:220px;">
+        </span>
+        <span>
+          <img src="goodwall-logo.png" alt="Goodwall Logo" style="height:26px;">
+          GoodWall
+        </span>
+        <span>
+          <img src="Butco-logo.png" alt="Butco logo" style="height:44px; max-width:240px;">
+        </span>
+        <span>
+          <img src="gamepad.png" alt="gamepad" style="height:26px;">
+          GamePad
+        </span>
+        <span>
+          <img src="openai.png" alt="openai" style="height:40px; max-width:220px;">
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- VEKTOR AI LU TETEP ADA FOTONYA -->
+  <section class="container-vektor" id="vektor">
+    <div class="vektor-AI">
+      <h1>Vector Dream AI</h1>
+      <p class="text-vektor">Rendered in clean lines and soft gradients, this semi-chibi character proves that artificial intelligence ————————></p>
+      <div class="image-vektor">
+        <img src="v1.jpg" alt="">
+        <img src="v2.jpg" alt="">
+        <img src="v3.jpg" alt="">
+        <img src="v4.jpg" alt="">
+        <img src="v5.jpg" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM CATATAN BARU -->
+  <section class="container-vektor" id="catatan">
+    <div class="vektor-AI">
+      <h1>Tinggalkan Pesan</h1>
+      <p class="text-vektor">Punya project atau mau ngobrol? Tulis aja di sini. Email gak wajib diisi.</p>
+      
+      <form style="margin-top: 30px; display: flex; flex-direction: column; gap: 16px; max-width: 600px;">
+        <input type="text" name="nama" placeholder="Nama *" required
+          style="width: 100%; background: black; border: 0.2px solid #444; border-radius: 12px; 
+                 padding: 14px 18px; color: var(--text); font-family: 'Manrope', sans-serif; font-size: 15px; outline: none;">
+        
+        <textarea name="alamat" placeholder="Alamat *" required rows="3"
+          style="width: 100%; background: black; border: 0.2px solid #444; border-radius: 12px; 
+                 padding: 14px 18px; color: var(--text); font-family: 'Manrope', sans-serif; font-size: 15px; outline: none; resize: vertical;"></textarea>
+        
+        <input type="email" name="email" placeholder="Email - opsional"
+          style="width: 100%; background: black; border: 0.2px solid #444; border-radius: 12px; 
+                 padding: 14px 18px; color: var(--text); font-family: 'Manrope', sans-serif; font-size: 15px; outline: none;">
+        
+        <textarea name="pesan" placeholder="Tulis pesan kamu di sini..." rows="5"
+          style="width: 100%; background: black; border: 0.2px solid #444; border-radius: 12px; 
+                 padding: 14px 18px; color: var(--text); font-family: 'Manrope', sans-serif; font-size: 15px; outline: none; resize: vertical;"></textarea>
+        
+        <button type="submit" 
+          style="background: white; color: black; border: none; border-radius: 35px; 
+                 padding: 14px 32px; font-size: 18px; font-weight: 600; font-family: 'courier', sans-serif; 
+                 cursor: pointer; width: 160px;">
+          Kirim
+        </button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="footer-text">VINN LABS © 2026 — ALL RIGHTS RESERVED</div></footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('overlay');
+document.getElementById('menuBtn').onclick = () => {
+  sidebar.classList.add('open');
+  overlay.classList.add('show');
+  document.body.style.overflow = 'hidden';
+};
+document.getElementById('closeBtn').onclick = closeSidebar;
+overlay.onclick = closeSidebar;
+
+function closeSidebar() {
+  sidebar.classList.remove('open');
+  overlay.classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.menu-link').forEach(link => {
+  link.onclick = () => {
+    closeSidebar();
+    document.querySelectorAll('.menu-link').forEach(l => l.classList.remove('active'));
+    link.classList.add('active');
+  };
+});
+// Tempel config lu di sini, udah bener ini
+const firebaseConfig = {
+  apiKey: "AIzaSyCy4haQUGGVWZT1IXSCD1NQYuIfmCJVf9Y",
+  authDomain: "vinnlabs-cmd.firebaseapp.com",
+  databaseURL: "https://vinnlabs-cmd-default-rtdb.firebaseio.com",
+  projectId: "vinnlabs-cmd",
+  storageBucket: "vinnlabs-cmd.firebasestorage.app",
+  messagingSenderId: "618321652111",
+  appId: "1:618321652111:web:5258fc5c7a38e208e283fa"
+};
+
+// Initialize Firebase - versi compat
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+// Kirim data form ke Firebase
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const data = {
+    nama: this.nama.value,
+    alamat: this.alamat.value,
+    email: this.email.value || '-',
+    pesan: this.pesan.value,
+    waktu: new Date().toLocaleString('id-ID', {timeZone: 'Asia/Makassar'})
+  };
+  
+  db.ref('pesan/').push(data).then(() => {
+    alert('Pesan terkirim! Makasih bro 🙏');
+    this.reset();
+  }).catch(err => {
+    alert('Gagal kirim: ' + err.message);
+  });
+});
+</script>
+</body>
+</html>
